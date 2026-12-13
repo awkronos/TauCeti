@@ -58,8 +58,10 @@ them in its provenance). Where the two differ, the `holedump` figure below is th
 authority; the redundancy and in-degree readings are unaffected in kind.
 
 - 31.2% of tracked files (9,256 of 29,629) import at least one other `TauCeti` module;
-  20,373 import none — they stand alone on `Mathlib`. 12,360 files carry any `import`
-  line at all, ~1.0 import line per file.
+  20,373 import none — they stand alone on `Mathlib`. Among the 9,256 that do, the
+  **median internal out-degree is exactly 1** (mean 2.09; 50.5% have precisely one), which is
+  the quantitative form of "wide and shallow": an agent's file pulls one in-repo dependency
+  and everything else from Mathlib.
 - Reuse is a hub-and-star pattern, not a layering: top in-degrees are
   `TauCeti/Data/Fin/Basic.lean` 69, `Geometry/Manifold/MFDeriv/NormedSpace.lean` 60,
   `RingTheory/Smooth/GeometricallyReduced.lean` 57,
