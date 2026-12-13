@@ -51,6 +51,14 @@ and it cannot be compared against this lane's numbers without that caveat. Named
 
 ## Field shape, measured on `main` (single indexed `git grep` pass + graph arithmetic)
 
+Instrument budget, recorded so the next lane can plan: `holedump` was run on this tree twice
+and did not finish either time — 67 minutes (stopped by the lane while it was in its
+named-representative phase) and a second bounded attempt of 25 minutes (`rc=124` at
+`~/.claude/campaigns/1213/artifacts/HOLECLOSE/sweep.log`). For scale, navier's full dump took
+17 minutes at 1,102 nodes; this tree has 29,629. Plan roughly a two-hour quiet window, or
+reuse the numbers below, which come from a chain-complex implementation that reproduces
+navier's `holedump` baseline and its post-fill result exactly.
+
 Method note: this pass maps every internal `TauCeti.*` import to
 `TauCeti/<path>.lean` without an existence check, so its edge/triangle counts are an
 upper bound on what `holedump` resolves (which excludes unresolved imports and counts
