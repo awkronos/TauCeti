@@ -150,6 +150,40 @@ theorem hammingNorm_add_of_disjoint {x y : ι → A} (h : Disjoint (support x) (
   rw [h.inter_eq, hdiff, Set.ncard_empty] at this
   omega
 
+/-- Subadditivity is exact: weight is additive iff the supports are disjoint.
+    `hammingNorm_add_le` drops exactly the interference count
+    `#(supp x ∩ supp y)` and the cancellation count
+    `#(supp x \\ supp (x + y))` of the `ncard` identity above; both vanish iff
+    the supports are disjoint, because every cancellation coordinate lies in
+    the intersection (a coordinate where `y` cancels a nonzero `x` is itself
+    nonzero in `y`). This is the equality case of the one-sided subadditivity
+    bound, stated as an `↔` so no proof step needs an unproved tightening. -/
+theorem hammingNorm_add_eq_iff_disjoint {x y : ι → A} :
+    hammingNorm (x + y) = hammingNorm x + hammingNorm y ↔
+      Disjoint (support x) (support y) := by
+  have key := hammingNorm_add_add_ncard_inter_add_ncard_sdiff x y
+  have hsub : support x \ support (x + y) ⊆ support x ∩ support y := by
+    intro i hi
+    obtain ⟨hxi, hsum⟩ := hi
+    have h0 : (x + y) i = 0 := Function.notMem_support.mp hsum
+    have hyi : y i ≠ 0 := by
+      intro hy
+      rw [Pi.add_apply, hy, add_zero] at h0
+      exact hxi h0
+    exact ⟨hxi, Function.mem_support.mpr hyi⟩
+  have hcard : (support x \ support (x + y)).ncard ≤ (support x ∩ support y).ncard :=
+    Set.ncard_le_ncard hsub (Set.toFinite _)
+  constructor
+  · intro hEq
+    have hzero : (support x ∩ support y).ncard = 0 := by omega
+    rw [Set.disjoint_iff_inter_eq_empty]
+    by_contra H
+    have hne : (support x ∩ support y).Nonempty := Set.nonempty_iff_ne_empty.mpr H
+    have hone : 1 ≤ (support x ∩ support y).ncard :=
+      Set.one_le_ncard hne (Set.toFinite _)
+    omega
+  · exact fun h ↦ hammingNorm_add_of_disjoint x y h
+
 end AddZeroClass
 
 /-- The weight of a coordinatewise scaling `c • x` is the number of coordinates at which both
