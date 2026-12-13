@@ -107,6 +107,13 @@ Cluster table (all 66 shells, grouped by the proof family that owns them):
 | `RingTheory/FormalGroup/*` | 4 | fan-diamond | Height classification importing `MvPowerSeries/Order` and its own stage ancestors. | FILLABLE — not filled |
 | scattered (`Analysis/BoundedVariation`, `Analysis/InnerProductSpace`, `Analysis/PDE/Regularity`, `Geometry/Manifold`, `Geometry/Contact`, `Algebra/Homology`, `Algebra/Lie`, `AlgebraicTopology/FundamentalGroup`, `Analysis/Bochner`, `NumberTheory/ArithmeticDirichletSeries`) | 24 | chain-closure / fan-diamond | Single multi-file proof developments of 2–3 stages that restate an ancestor hop. | FILLABLE — not filled |
 
+**Robustness of the 66.** The figure was recomputed under a second edge-parsing variant
+(19,192 edges / 1,615 triangles instead of 19,308 / 1,622 — the difference is whether a
+multi-module `import A B` line and non-`TauCeti.*` in-repo roots are counted) and under a second
+elimination order (least-significant-pivot instead of most-significant). Both give `rank d2`
+1,549 vs 1,549 and **`nullity d2 = 66` in both**. The population is not an artifact of one
+parser or one pivot rule.
+
 Estate-level shape finding for TauCeti: **the voids are not a property of the field.**
 99.8% of the corpus (29,4xx files, 6,619+ components on the old tree) contributes no
 void at all, because a void needs four files mutually importing each other and the
