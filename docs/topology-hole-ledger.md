@@ -84,7 +84,8 @@ authority; the redundancy and in-degree readings are unaffected in kind.
   `NumberTheory/Padics/GroupAlgebra/Swan.lean`, 10). This is the same construction-chain
   debt navier carries, at roughly one twentieth the density: navier's 3,146 edges include
   306 plain redundant ones (9.7%) but concentrated in 1102 modules with 298 voids, while
-  TauCeti's redundancy sits in a forest of 6,619+ independent theorem stars.
+  TauCeti's redundancy sits spread across a forest of ~16,571 components on this tree (6,619 on
+  the census's older tree) of largely independent theorem stars.
 
 ## Verdict on the void population
 
